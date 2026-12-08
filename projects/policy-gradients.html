@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VPG vs TRPO vs PPO · Achyuth Warrier</title>
+  <meta name="description" content="Vanilla policy gradient, TRPO and PPO implemented from scratch in PyTorch and compared on MuJoCo HalfCheetah and Walker2d.">
+  <link rel="stylesheet" href="../style.css">
+  <script>(function () { try { var t = localStorage.getItem("theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {} })();</script>
+</head>
+<body>
+  <nav class="topnav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../index.html">Achyuth Warrier</a>
+      <div class="nav-links">
+        <a href="../index.html#research">Research</a>
+        <a class="opt" href="../index.html#building">Building</a>
+        <a class="opt" href="../index.html#puzzles">Puzzles</a>
+        <a href="../about.html">About</a>
+        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">◐</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <p class="crumbs"><a href="../index.html#research">← All work</a></p>
+
+    <header class="page-hero">
+      <p class="kicker">Reinforcement learning · CS778</p>
+      <h1>VPG vs TRPO vs PPO, from scratch</h1>
+      <p class="lede">Three generations of policy-gradient methods, implemented from scratch in PyTorch and trained on
+        MuJoCo continuous-control tasks. The question: what does constraining each policy update actually buy you?</p>
+      <ul class="facts">
+        <li><b>Implementation</b>PyTorch, from scratch</li>
+        <li><b>Environments</b>HalfCheetah, Walker2d</li>
+        <li><b>Budget</b>10⁶ environment steps × 2 seeds per run</li>
+      </ul>
+    </header>
+
+    <figure class="figure">
+      <div class="svg-box" data-illus="ppobars"></div>
+      <figcaption><strong>Final evaluation return</strong> after 10⁶ steps (mean ± standard deviation over 2 seeds; higher
+        is better). PPO is best on Walker2d. On HalfCheetah, TRPO's lead over PPO is within the noise of two seeds; both
+        beat VPG by about 4×.</figcaption>
+    </figure>
+
+    <article class="prose">
+      <h2>The three algorithms</h2>
+      <ul>
+        <li><strong>Vanilla policy gradient (VPG)</strong> follows the gradient of expected return directly. Nothing
+          stops one bad step from wrecking the policy, so the step size has to be kept small.</li>
+        <li><strong>Trust-region policy optimisation (TRPO)</strong> maximises improvement subject to a hard limit on
+          the KL divergence between the old and new policies, solved with conjugate gradients and a line search.</li>
+        <li><strong>Proximal policy optimisation (PPO)</strong> gets a similar effect with plain first-order updates by
+          clipping the probability ratio <i>r</i> = π<sub>θ</sub>(<i>a</i>|<i>s</i>) / π<sub>old</sub>(<i>a</i>|<i>s</i>).</li>
+      </ul>
+    </article>
+
+    <figure class="figure">
+      <div class="svg-box" data-illus="ppoclip"></div>
+      <figcaption><strong>PPO's clipped objective.</strong> When an action was better than expected (A &gt; 0), pushing
+        its probability up stops paying off beyond 1 + ε. When it was worse (A &lt; 0), pushing it down stops paying off
+        below 1 − ε. So no single update can move the policy too far.</figcaption>
+    </figure>
+
+    <article class="prose">
+      <h2>What the logs show</h2>
+      <p>Looking at how far each update moves the policy explains the results. VPG's updates are tiny. TRPO's sit just
+        under its KL radius of 0.01, and its line search accepted the full step every time, so the constraint alone set
+        the step size. PPO's are about twice as large but still controlled.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Method</th><th>KL divergence per update</th><th class="num">Steps to reach return 1000<br>(HalfCheetah / Walker2d)</th></tr></thead>
+          <tbody>
+            <tr><td>VPG</td><td>10⁻⁵ to 10⁻³</td><td class="num">not reached</td></tr>
+            <tr><td>TRPO</td><td>0.006 to 0.0095</td><td class="num">201k / 347k</td></tr>
+            <tr><td>PPO</td><td>0.015 to 0.025</td><td class="num">136k / 176k</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li>PPO learns <strong>fastest</strong>: it reaches a return of 1000 in well under half of TRPO's steps on
+          Walker2d.</li>
+        <li>TRPO is the most <strong>predictable</strong>: its HalfCheetah seeds are very consistent (±123),
+          while one PPO seed settled on a weaker gait near 3k (±1883).</li>
+        <li>VPG's steps are too small: it never reaches a return of 1000 on either task.</li>
+      </ul>
+      <p class="muted">Caveat from the report: two seeds give only rough error bars, and all three methods used standard,
+        untuned hyperparameters with equal 2048-step batches.</p>
+    </article>
+
+    <nav class="pager">
+      <a href="neighbourhood-stability.html"><small>Previous</small>← Neighbourhood-stable seating</a>
+      <a class="next" href="anxiety-learning.html"><small>Next</small>Anxiety, sleep and learning →</a>
+    </nav>
+  </main>
+
+  <footer class="footer">Achyuth Harikrishna Warrier · <a href="mailto:achyuth.hw@gmail.com">achyuth.hw@gmail.com</a></footer>
+  <script src="../assets/site.js"></script>
+</body>
+</html>

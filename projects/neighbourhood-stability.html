@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Neighbourhood-stable seating · Achyuth Warrier</title>
+  <meta name="description" content="When can guests be seated so that no two neighbours want to swap? A study of neighbourhood stability in assignments on graphs.">
+  <link rel="stylesheet" href="../style.css">
+  <script>(function () { try { var t = localStorage.getItem("theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {} })();</script>
+</head>
+<body>
+  <nav class="topnav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../index.html">Achyuth Warrier</a>
+      <div class="nav-links">
+        <a href="../index.html#research">Research</a>
+        <a class="opt" href="../index.html#building">Building</a>
+        <a class="opt" href="../index.html#puzzles">Puzzles</a>
+        <a href="../about.html">About</a>
+        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">◐</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <p class="crumbs"><a href="../index.html#research">← All work</a></p>
+
+    <header class="page-hero">
+      <p class="kicker">Games on graphs · CS698I Relational Structures in Games · November 2026</p>
+      <h1>Neighbourhood-stable seating</h1>
+      <p class="lede">A host seats guests on fixed seats. Each guest likes some of the others and is happier the more
+        liked guests sit beside them. Can we always find a seating where no two neighbours would both gain by swapping?</p>
+      <ul class="facts">
+        <li><b>Instructor</b>Prof. Sunil Simon</li>
+        <li><b>With</b>Ashik Stenny</li>
+        <li><b>Paper</b>Aziz, Lisowski, Suzuki &amp; Vollen (2024)</li>
+        <li><b>Presented</b>11 November 2026</li>
+      </ul>
+      <div class="btn-row">
+        <a class="btn" href="https://arxiv.org/abs/2407.05240">The paper (arXiv:2407.05240)</a>
+      </div>
+    </header>
+
+    <figure class="figure">
+      <div data-illus="seating"></div>
+      <figcaption><strong>Try it.</strong> The paper's running example: four guests on a bench of four seats.
+        <i>u</i> counts how many liked guests sit next to you. Buttons in <span style="color:var(--warm)">orange</span>
+        are blocking pairs: both guests would be happier after swapping.</figcaption>
+    </figure>
+
+    <article class="prose">
+      <h2>The model</h2>
+      <p>There are two graphs. A directed <strong>preference graph</strong> says who likes whom. An undirected
+        <strong>seat graph</strong> says which seats are next to each other. An assignment places each guest on one seat,
+        and a guest's utility is the number of liked guests in neighbouring seats.</p>
+      <p>Two guests form a <strong>blocking pair</strong> if each would be strictly happier after they exchange seats.
+        An assignment is <strong>stable</strong> if there is no blocking pair at all. That is often impossible, and even
+        deciding whether it is possible is computationally hard. The paper studies a weaker and more natural notion:</p>
+      <div class="callout">
+        <p><strong>Neighbourhood stability (NS).</strong> No blocking pair sits on adjacent seats. To arrange a swap,
+          two guests must talk, and at a table you only talk to the people beside you.</p>
+      </div>
+      <p>The question is: for which seat graphs is an NS assignment guaranteed to exist, for every binary preference
+        profile?</p>
+
+      <h2>What we presented</h2>
+      <h3>Stability can still fail</h3>
+      <ul>
+        <li>On the complete bipartite seat graph <i>K</i><sub><i>t</i>,<i>t</i></sub> with <i>t</i> odd, there are
+          preferences under which <em>no</em> assignment is NS. For <i>t</i> = 3 we confirmed this by checking all 720
+          seatings by brute force.</li>
+        <li>Simply letting unhappy neighbours swap does not fix things: swap dynamics can cycle forever, already on
+          four seats.</li>
+      </ul>
+      <h3>But on natural tables it always works</h3>
+      <ul>
+        <li><strong>Round tables (cycles):</strong> an NS assignment always exists and can be computed in
+          O(<i>n</i>³) time.</li>
+        <li><strong>Benches (paths):</strong> there is always an assignment with no blocking pair within distance 2,
+          which is stronger than NS, computable in O(<i>n</i>²) time.</li>
+        <li><strong>A general condition:</strong> an NS assignment exists whenever the seat graph has more leaves than
+          the directed feedback vertex set number of the preference graph.</li>
+      </ul>
+      <p>The takeaway is how much a weak, local notion of stability buys. Full stability often fails, even on paths and
+        cycles, but restricting swaps to neighbours gives guaranteed, efficiently computable seatings on the tables people
+        actually sit around.</p>
+    </article>
+
+    <nav class="pager">
+      <a href="rumour-spreading.html"><small>Previous</small>← How fast does a rumour spread?</a>
+      <a class="next" href="policy-gradients.html"><small>Next</small>VPG vs TRPO vs PPO →</a>
+    </nav>
+  </main>
+
+  <footer class="footer">Achyuth Harikrishna Warrier · <a href="mailto:achyuth.hw@gmail.com">achyuth.hw@gmail.com</a></footer>
+  <script src="../assets/site.js"></script>
+</body>
+</html>

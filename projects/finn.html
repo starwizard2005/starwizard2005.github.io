@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FINN · Achyuth Warrier</title>
+  <meta name="description" content="FINN: a mobile-first investment agent for Indian equities that explains what changed, why it matters, and who to call.">
+  <link rel="stylesheet" href="../style.css">
+  <script>(function () { try { var t = localStorage.getItem("theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {} })();</script>
+</head>
+<body>
+  <nav class="topnav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../index.html">Achyuth Warrier</a>
+      <div class="nav-links">
+        <a href="../index.html#research">Research</a>
+        <a class="opt" href="../index.html#building">Building</a>
+        <a class="opt" href="../index.html#puzzles">Puzzles</a>
+        <a href="../about.html">About</a>
+        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">◐</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <p class="crumbs"><a href="../index.html#building">← All work</a></p>
+
+    <header class="page-hero">
+      <p class="kicker">Product · 2026</p>
+      <h1>FINN</h1>
+      <p class="lede">What changed, why it matters, and who to call. FINN is a mobile-first investment agent for an
+        investor in Indian equities, built so that every claim it makes can be traced back to a primary source.</p>
+      <ul class="facts">
+        <li><b>Stack</b>Next.js PWA on Vercel, Gemini</li>
+        <li><b>Data</b>NSE, BSE, Yahoo Finance, screener.in</li>
+        <li><b>Coverage</b>Every NSE filing across an 18-stock portfolio</li>
+      </ul>
+      <div class="btn-row">
+        <a class="btn primary" href="https://finn-blond.vercel.app">Open the live app</a>
+        <a class="btn" href="https://github.com/starwizard2005/finn">Code on GitHub</a>
+      </div>
+    </header>
+
+    <div class="cards" style="margin:10px 0 8px">
+      <div class="card"><div class="card-body">
+        <p class="kicker">Brief · push</p>
+        <h3>What changed</h3>
+        <p>Every filing across the portfolio, scored for materiality with visible reasons. Related filings fold into one
+          card and routine paperwork collapses to a single line. Price and volume alerts are matched to the filing that
+          best explains the move, and FINN says so when nothing does.</p>
+      </div></div>
+      <div class="card"><div class="card-body">
+        <p class="kicker">Ask · pull</p>
+        <h3>Why it matters</h3>
+        <p>Research on any NSE ticker from primary sources only: snapshot, trajectory, balance sheet, cash quality, bull
+          vs bear, and <strong>promised vs delivered</strong>, checking what management said on earnings calls against
+          what they later reported.</p>
+      </div></div>
+      <div class="card"><div class="card-body">
+        <p class="kicker">Network</p>
+        <h3>Who to call</h3>
+        <p>The investor's contacts matched against filings and holdings: who to call and why, gaps in coverage, reasons
+          to reconnect, and a warning when a contact is a current insider.</p>
+      </div></div>
+    </div>
+
+    <figure class="figure">
+      <div class="arch">
+        <div class="col">
+          <h4>Primary sources</h4>
+          <div class="box">Yahoo Finance<small>end-of-day prices</small></div>
+          <div class="box">NSE<small>announcements + filing PDFs</small></div>
+          <div class="box">screener.in<small>financials</small></div>
+          <div class="box">BSE<small>call transcripts</small></div>
+        </div>
+        <div class="arrow">→</div>
+        <div class="col">
+          <h4>Daily pipeline</h4>
+          <div class="box g">Rules classify filings<small>a fast LLM sees only leftovers</small></div>
+          <div class="box w">LLM map → reduce<small>then every quote is verified</small></div>
+          <div class="box">Versioned snapshot<small>JSON, refreshed weekdays</small></div>
+        </div>
+        <div class="arrow">→</div>
+        <div class="col">
+          <h4>Deterministic engines</h4>
+          <div class="box g">Materiality · clustering<small>alerts · results maths</small></div>
+          <div class="box g">Network engine<small>entity resolution, paths</small></div>
+        </div>
+        <div class="arrow">→</div>
+        <div class="col">
+          <h4>App</h4>
+          <div class="box a">Brief · Ask · Network<small>Next.js PWA</small></div>
+        </div>
+      </div>
+      <figcaption><strong>Architecture.</strong> <span style="color:var(--green)">Green</span> steps are plain code;
+        <span style="color:var(--warm)">orange</span> steps use a language model. Reported numbers are computed by code, never by
+        a model, and any quote a model extracts that cannot be found in the transcript is dropped.</figcaption>
+    </figure>
+
+    <article class="prose">
+      <h2>Use models only where judgement is needed</h2>
+      <p>The design rule is that a language model does a step only when code cannot. Judgements must be explainable and
+        numbers must never be hallucinated, so materiality scores, results comparisons and all network matching are
+        plain code. The models handle narrow extraction from filing PDFs and the one step that genuinely needs reasoning
+        across sources: comparing what management promised with what they delivered.</p>
+    </article>
+
+    <div class="fig-row">
+      <figure class="figure">
+        <div class="svg-box" data-illus="finndonut" style="max-width:380px;margin:0 auto"></div>
+        <figcaption><strong>93% of 190 filings</strong> are classified into 18 categories by rules alone, instantly and
+          for free. Only the rest go to a fast model.</figcaption>
+      </figure>
+      <div class="prose">
+        <h3 style="margin-top:6px">Honest about its data</h3>
+        <p>Market data, filings, financials, transcripts and executive profiles are real, captured from NSE, BSE, Yahoo
+          Finance and screener.in. The investor's contacts are synthetic: realistic careers at real organisations, but
+          invented people. Links between a contact and a real executive are inferred from overlapping employers and
+          years, and are always labelled as inferred.</p>
+        <p>Personal network data never goes to a model. The whole demo runs offline from a snapshot, with no API key
+          needed.</p>
+      </div>
+    </div>
+
+    <nav class="pager">
+      <a href="imc.html"><small>Previous</small>← Quant trading internship</a>
+      <a class="next" href="sahara.html"><small>Next</small>Sahara →</a>
+    </nav>
+  </main>
+
+  <footer class="footer">Achyuth Harikrishna Warrier · <a href="mailto:achyuth.hw@gmail.com">achyuth.hw@gmail.com</a></footer>
+  <script src="../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quant trading internship at IMC · Achyuth Warrier</title>
+  <meta name="description" content="Quantitative trading internship at IMC Trading, Amsterdam: lead-lag modelling, a signal research framework and fast backtesting.">
+  <link rel="stylesheet" href="../style.css">
+  <script>(function () { try { var t = localStorage.getItem("theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {} })();</script>
+</head>
+<body>
+  <nav class="topnav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../index.html">Achyuth Warrier</a>
+      <div class="nav-links">
+        <a href="../index.html#research">Research</a>
+        <a class="opt" href="../index.html#building">Building</a>
+        <a class="opt" href="../index.html#puzzles">Puzzles</a>
+        <a href="../about.html">About</a>
+        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">◐</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <p class="crumbs"><a href="../index.html#building">← All work</a></p>
+
+    <header class="page-hero">
+      <p class="kicker">Industry · IMC Trading, Amsterdam · May – Jul 2026</p>
+      <h1>Quant trading internship</h1>
+      <p class="lede">A summer at IMC in Amsterdam, looking for assets whose prices move first and
+        others that follow, and building tools so that ideas like this can be tested in minutes instead of hours.</p>
+      <ul class="facts">
+        <li><b>Role</b>Quantitative Trading Intern</li>
+        <li><b>Data</b>6 months of order-book data</li>
+        <li><b>Stack</b>Python, Polars, Parquet, Dremio SQL</li>
+      </ul>
+    </header>
+
+    <figure class="figure">
+      <div class="svg-box" data-illus="leadlag"></div>
+      <figcaption><strong>The idea behind lead–lag, on synthetic data.</strong> The follower repeats the leader's moves a
+        few ticks later, plus noise. Cross-correlating their returns at different lags reveals the delay. This is an
+        illustration only, not IMC data.</figcaption>
+    </figure>
+
+    <article class="prose">
+      <h2>Lead–lag relationships</h2>
+      <p>I modelled lead–lag relationships between related instruments, both in price and in implied-volatility space.
+        Real tick data is messy: different instruments trade at different, irregular times, so naive correlations on
+        resampled prices are biased towards zero. The toolkit:</p>
+      <ul>
+        <li><strong>Cross-correlation</strong> of returns across lags, to find whether and by how much one series leads.</li>
+        <li><strong>Hayashi–Yoshida</strong> estimation, which measures covariance directly from asynchronous trades
+          without forcing them onto a common time grid.</li>
+        <li><strong>OLS hedge ratios</strong>, to size how much of one instrument offsets another.</li>
+      </ul>
+
+      <h2>A reusable signal-research framework</h2>
+      <p>I built a framework for discovering and evaluating cross-asset signals over six months of order-book data. It
+        covers signal generation, a simulation of how trades would actually execute, and attribution of the resulting
+        profit and loss. Signals were validated with <strong>walk-forward testing</strong>, always fitting on the past
+        and testing on the future, so that nothing is tuned on data it is later judged on.</p>
+      <p>I also detected market regimes using microstructure and order-flow toxicity features, since a signal that works
+        in calm markets can fail in stressed ones.</p>
+
+      <h2>Making research fast</h2>
+      <p>Research speed compounds: the faster a backtest runs, the more ideas you can test. By moving the pipeline to
+        Parquet, Polars and Dremio SQL over 15.6 million order-book rows per day, backtesting and parameter search went
+        from over four and a half hours to 15 minutes.</p>
+    </article>
+
+    <figure class="figure">
+      <div class="svg-box" data-illus="speedup" style="max-width:720px;margin:0 auto"></div>
+      <figcaption><strong>18× faster</strong> backtesting and parameter search.</figcaption>
+    </figure>
+
+    <article class="prose">
+      <p class="muted">Specific strategies, instruments and results are confidential, so this page describes the methods
+        only.</p>
+    </article>
+
+    <nav class="pager">
+      <a href="anxiety-learning.html"><small>Previous</small>← Anxiety, sleep and learning</a>
+      <a class="next" href="finn.html"><small>Next</small>FINN →</a>
+    </nav>
+  </main>
+
+  <footer class="footer">Achyuth Harikrishna Warrier · <a href="mailto:achyuth.hw@gmail.com">achyuth.hw@gmail.com</a></footer>
+  <script src="../assets/site.js"></script>
+</body>
+</html>

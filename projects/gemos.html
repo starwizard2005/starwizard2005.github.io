@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GemOS · Achyuth Warrier</title>
+  <meta name="description" content="Systems programming on the GemOS teaching operating system: shell, syscall tracing, memory management, scheduling and synchronisation.">
+  <link rel="stylesheet" href="../style.css">
+  <script>(function () { try { var t = localStorage.getItem("theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {} })();</script>
+</head>
+<body>
+  <nav class="topnav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../index.html">Achyuth Warrier</a>
+      <div class="nav-links">
+        <a href="../index.html#research">Research</a>
+        <a class="opt" href="../index.html#building">Building</a>
+        <a class="opt" href="../index.html#puzzles">Puzzles</a>
+        <a href="../about.html">About</a>
+        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">◐</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <p class="crumbs"><a href="../index.html#building">← All work</a></p>
+
+    <header class="page-hero">
+      <p class="kicker">Operating systems · CS330 · Aug – Nov 2025</p>
+      <h1>GemOS</h1>
+      <p class="lede">GemOS is a small teaching operating system. Over a semester I implemented pieces of it at every
+        level, from a user-space shell down to the kernel's memory manager, scheduler and locks.</p>
+      <ul class="facts">
+        <li><b>Course</b>CS330 Operating Systems, Prof. Debadatta Mishra</li>
+        <li><b>Language</b>C</li>
+        <li><b>Code</b>Not public</li>
+      </ul>
+    </header>
+
+    <figure class="figure">
+      <div class="arch">
+        <div class="col">
+          <h4>User space</h4>
+          <div class="box a">Shell with pipes</div>
+          <div class="box a">malloc / free allocator</div>
+        </div>
+        <div class="arrow">⇄</div>
+        <div class="col">
+          <h4>System calls</h4>
+          <div class="box g">Syscall tracer</div>
+          <div class="box g">mmap / mremap</div>
+        </div>
+        <div class="arrow">⇄</div>
+        <div class="col">
+          <h4>Kernel</h4>
+          <div class="box w">Round-robin scheduler</div>
+          <div class="box w">Threads, spinlocks, semaphores</div>
+        </div>
+      </div>
+      <figcaption><strong>The pieces, roughly by layer.</strong></figcaption>
+    </figure>
+
+    <article class="prose">
+      <h2>The pieces</h2>
+      <ul>
+        <li><strong>A shell with pipes.</strong> Commands connected so that one process's output streams into the next
+          one's input.</li>
+        <li><strong>A syscall tracer.</strong> Records the system calls a process makes, in the spirit of
+          <code>strace</code>.</li>
+        <li><strong>Memory mapping.</strong> <code>mmap</code> and <code>mremap</code> for creating, growing and moving
+          regions of a process's address space.</li>
+        <li><strong>A memory allocator.</strong> <code>malloc</code> and <code>free</code> on top of the kernel's
+          memory interface.</li>
+        <li><strong>Scheduling.</strong> Round-robin scheduling, so that each runnable process gets the CPU for a fixed
+          time slice in turn.</li>
+        <li><strong>Concurrency.</strong> Threads, with spinlocks and semaphores to keep them from corrupting shared
+          state.</li>
+      </ul>
+    </article>
+
+    <figure class="figure">
+      <div class="svg-box" data-illus="gantt" style="max-width:760px;margin:0 auto"></div>
+      <figcaption><strong>Round-robin scheduling, schematically.</strong> Three processes needing 5, 3 and 4 ticks of
+        CPU time share it in slices of 2 ticks.</figcaption>
+    </figure>
+
+    <nav class="pager">
+      <a href="sahara.html"><small>Previous</small>← Sahara</a>
+      <a class="next" href="mini-mips.html"><small>Next</small>MINI-MIPS →</a>
+    </nav>
+  </main>
+
+  <footer class="footer">Achyuth Harikrishna Warrier · <a href="mailto:achyuth.hw@gmail.com">achyuth.hw@gmail.com</a></footer>
+  <script src="../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How fast does a rumour spread? · Achyuth Warrier</title>
+  <meta name="description" content="Push, pull and push&amp;pull rumour spreading: analysis with Chernoff bounds and negative association, plus simulations.">
+  <link rel="stylesheet" href="../style.css">
+  <script>(function () { try { var t = localStorage.getItem("theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {} })();</script>
+</head>
+<body>
+  <nav class="topnav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../index.html">Achyuth Warrier</a>
+      <div class="nav-links">
+        <a href="../index.html#research">Research</a>
+        <a class="opt" href="../index.html#building">Building</a>
+        <a class="opt" href="../index.html#puzzles">Puzzles</a>
+        <a href="../about.html">About</a>
+        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">◐</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <p class="crumbs"><a href="../index.html#research">← All work</a></p>
+
+    <header class="page-hero">
+      <p class="kicker">Randomized algorithms · CS648 · April 2026</p>
+      <h1>How fast does a rumour spread?</h1>
+      <p class="lede">One node knows a rumour. Every round, nodes phone others chosen at random. How many rounds until
+        everyone knows, and how many calls does it take? We analysed three classic protocols and tested the bounds in
+        simulation.</p>
+      <ul class="facts">
+        <li><b>Course</b>CS648 Randomized Algorithms</li>
+        <li><b>Team</b>Pal Ajay Ramsagar, Spandan Pati, Vedhanth Balasubramanian and me</li>
+        <li><b>Tools</b>Chernoff bounds, negative association, McDiarmid's inequality</li>
+      </ul>
+    </header>
+
+    <figure class="figure">
+      <div class="canvas-box" style="aspect-ratio: 2 / 1" data-illus="rumour" data-protocol="push"></div>
+      <div class="controls">
+        <div class="seg" role="group" aria-label="Protocol">
+          <button data-proto="push" aria-pressed="true">Push</button>
+          <button data-proto="pull" aria-pressed="false">Pull</button>
+          <button data-proto="pp" aria-pressed="false">Push &amp; Pull</button>
+        </div>
+        <span class="readout" data-out="round"></span>
+      </div>
+      <figcaption><strong>Watch a rumour spread</strong> through 72 nodes of a complete graph. Lines are this round's
+        calls; <span style="color:var(--accent)">blue</span> calls carry the rumour and
+        <span style="color:var(--green)">green</span> nodes have just heard it. Switch protocols and compare how the
+        start and the end of each run look.</figcaption>
+    </figure>
+
+    <article class="prose">
+      <h2>Three protocols</h2>
+      <ul>
+        <li><strong>Push.</strong> Every informed node calls a random node and tells it the rumour.</li>
+        <li><strong>Pull.</strong> Every uninformed node calls a random node and asks; it learns the rumour if that
+          node knows it.</li>
+        <li><strong>Push &amp; Pull.</strong> Every node calls a random partner, and the rumour crosses the call in
+          whichever direction it can.</li>
+      </ul>
+      <p>Push is fast at the start, when informed nodes are rare and almost every call reaches someone new, but slow at
+        the end: the last few nodes behave like the last coupons in a coupon-collector problem. Pull is the opposite.
+        Once most nodes are informed, the uninformed fraction roughly <em>squares</em> every round, so the end takes only
+        O(log log <i>n</i>) rounds. Combining them gets the best of both.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Protocol</th><th>Rounds</th><th>Messages</th></tr></thead>
+          <tbody>
+            <tr><td>Push</td><td>O(log <i>n</i>)</td><td>Θ(<i>n</i> log <i>n</i>)</td></tr>
+            <tr><td>Pull</td><td>O(log <i>n</i>)</td><td>Θ(<i>n</i> log <i>n</i>)</td></tr>
+            <tr><td>Push &amp; Pull</td><td>log<sub>3</sub> <i>n</i> + O(log log <i>n</i>)</td><td>O(<i>n</i> log log <i>n</i>)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <figure class="figure">
+      <div class="svg-box" data-illus="rumourchart"></div>
+      <figcaption><strong>Fraction of nodes informed after each round</strong> on a complete graph with 10,000 nodes,
+        averaged over 20 runs. Your browser re-runs this simulation every time the page loads.</figcaption>
+    </figure>
+
+    <article class="prose">
+      <h2>Making the analysis rigorous</h2>
+      <p>The rounds are not independent trials: who gets informed this round depends on everything before it. The
+        analysis splits a run into phases (startup, exponential growth, and the end game) and bounds each phase with high
+        probability.</p>
+      <ul>
+        <li><strong>Chernoff bounds</strong> show the number of informed nodes grows by a constant factor per round
+          during the growth phase.</li>
+        <li>The indicators "node <i>v</i> is hit this round" are <strong>negatively associated</strong>, which is
+          exactly what is needed to apply Chernoff bounds to dependent variables.</li>
+        <li><strong>McDiarmid's inequality</strong> handles quantities that depend on many independent random calls,
+          each with bounded influence.</li>
+      </ul>
+
+      <h2>Stress-testing in simulation</h2>
+      <p>We simulated all three protocols at <i>n</i> = 100,000 and swept the model's parameters, including the
+        probability that a call fails. The protocols are robust: <strong>even when half of all calls are lost, spreading
+        takes only about 82% longer</strong>, far less than the doubling you might expect.</p>
+    </article>
+
+    <nav class="pager">
+      <a href="random-graphs.html"><small>Previous</small>← Infinite Graphs and Randomness</a>
+      <a class="next" href="neighbourhood-stability.html"><small>Next</small>Neighbourhood-stable seating →</a>
+    </nav>
+  </main>
+
+  <footer class="footer">Achyuth Harikrishna Warrier · <a href="mailto:achyuth.hw@gmail.com">achyuth.hw@gmail.com</a></footer>
+  <script src="../assets/site.js"></script>
+</body>
+</html>

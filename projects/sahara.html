@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sahara · Achyuth Warrier</title>
+  <meta name="description" content="Sahara: a full-stack course-management platform with a Next.js frontend, FastAPI and PostgreSQL backend, real-time chat and TA-to-team matching.">
+  <link rel="stylesheet" href="../style.css">
+  <script>(function () { try { var t = localStorage.getItem("theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {} })();</script>
+</head>
+<body>
+  <nav class="topnav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../index.html">Achyuth Warrier</a>
+      <div class="nav-links">
+        <a href="../index.html#research">Research</a>
+        <a class="opt" href="../index.html#building">Building</a>
+        <a class="opt" href="../index.html#puzzles">Puzzles</a>
+        <a href="../about.html">About</a>
+        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">◐</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <p class="crumbs"><a href="../index.html#building">← All work</a></p>
+
+    <header class="page-hero">
+      <p class="kicker">Software engineering · CS253 · team project</p>
+      <h1>Sahara</h1>
+      <p class="lede">A full-stack course-management platform that brings a course's teams, TAs and real-time chat into
+        one place, built by our team for 250+ users.</p>
+      <ul class="facts">
+        <li><b>Course</b>CS253 Software Engineering, Prof. Indranil Saha</li>
+        <li><b>Backend</b>FastAPI, PostgreSQL</li>
+        <li><b>Frontend</b>Next.js</li>
+      </ul>
+      <div class="btn-row">
+        <a class="btn primary" href="https://github.com/EnivNaqSevraqf/sahara">Code on GitHub</a>
+      </div>
+    </header>
+
+    <div class="stats" style="margin:6px 0 8px">
+      <div class="stat"><div class="num">250+</div><div class="lbl">users</div></div>
+      <div class="stat"><div class="num">100+</div><div class="lbl">REST endpoints</div></div>
+      <div class="stat"><div class="num">19</div><div class="lbl">API routers</div></div>
+      <div class="stat"><div class="num">31</div><div class="lbl">database models</div></div>
+    </div>
+
+    <figure class="figure">
+      <div class="arch">
+        <div class="col">
+          <h4>Client</h4>
+          <div class="box a">Next.js frontend<small>web client</small></div>
+        </div>
+        <div class="arrow">⇄</div>
+        <div class="col">
+          <h4>API</h4>
+          <div class="box g">FastAPI<small>100+ REST endpoints in 19 routers</small></div>
+          <div class="box g">WebSocket server<small>real-time chat</small></div>
+          <div class="box g">TA matching<small>skill-overlap assignment</small></div>
+        </div>
+        <div class="arrow">⇄</div>
+        <div class="col">
+          <h4>Storage</h4>
+          <div class="box w">PostgreSQL<small>31 models</small></div>
+        </div>
+      </div>
+      <figcaption><strong>Architecture.</strong> A typed REST API for everything stateful, plus WebSockets for chat.</figcaption>
+    </figure>
+
+    <article class="prose">
+      <h2>Matching TAs to teams</h2>
+      <p>Each team needs a TA who can actually help with its stack. Sahara scores every TA–team pair by the overlap
+        between the TA's skills and the skills the team's project needs, then uses those scores to assign TAs to teams.</p>
+    </article>
+
+    <figure class="figure">
+      <div class="svg-box" data-illus="tamatch" style="max-width:760px;margin:0 auto"></div>
+      <figcaption><strong>The idea, schematically.</strong> Thicker lines mean more overlapping skills;
+        <span style="color:var(--green)">green</span> lines are a chosen assignment. The names and skills here are made up.</figcaption>
+    </figure>
+
+    <nav class="pager">
+      <a href="finn.html"><small>Previous</small>← FINN</a>
+      <a class="next" href="gemos.html"><small>Next</small>GemOS →</a>
+    </nav>
+  </main>
+
+  <footer class="footer">Achyuth Harikrishna Warrier · <a href="mailto:achyuth.hw@gmail.com">achyuth.hw@gmail.com</a></footer>
+  <script src="../assets/site.js"></script>
+</body>
+</html>

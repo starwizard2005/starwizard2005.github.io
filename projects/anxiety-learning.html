@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anxiety, sleep and learning under uncertainty · Achyuth Warrier</title>
+  <meta name="description" content="A probabilistic reversal-learning study on anxiety, sleep and incentives, with hierarchical Bayesian RL and drift-diffusion models.">
+  <link rel="stylesheet" href="../style.css">
+  <script>(function () { try { var t = localStorage.getItem("theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {} })();</script>
+</head>
+<body>
+  <nav class="topnav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../index.html">Achyuth Warrier</a>
+      <div class="nav-links">
+        <a href="../index.html#research">Research</a>
+        <a class="opt" href="../index.html#building">Building</a>
+        <a class="opt" href="../index.html#puzzles">Puzzles</a>
+        <a href="../about.html">About</a>
+        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">◐</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <p class="crumbs"><a href="../index.html#research">← All work</a></p>
+
+    <header class="page-hero">
+      <p class="kicker">Computational cognitive science · BSE662 Decision Making and the Brain</p>
+      <h1>Anxiety, sleep and learning under uncertainty</h1>
+      <p class="lede">Do bigger rewards help anxious people learn when feedback is noisy, and does poor sleep get in the
+        way? Our team designed a reversal-learning study to find out. I co-wrote its modelling and robustness plan.</p>
+      <ul class="facts">
+        <li><b>Team</b>Team Sodium, 6 members</li>
+        <li><b>My part</b>Results &amp; robustness, with Vedhanth Balasubramanian</li>
+        <li><b>Models</b>Hierarchical Bayesian RL, hierarchical DDM</li>
+      </ul>
+    </header>
+
+    <article class="prose">
+      <p>The project report is titled <em>Examining the Effect of Anxiety and Sleep Quality on Incentive Salience under
+        Uncertainty</em>. People with high trait anxiety often learn less well from noisy, probabilistic feedback. We
+        asked whether making rewards larger, and so more salient, closes that gap, and whether sleep quality changes the
+        answer.</p>
+
+      <h2>The task</h2>
+      <p>On each trial a participant picks one of three options. One option pays off more often than the others, and
+        partway through each block, somewhere between trials 20 and 30, the best option switches without warning. To do
+        well you must learn which option is best, then notice the reversal and relearn.</p>
+    </article>
+
+    <figure class="figure">
+      <div class="design">
+        <div class="h"></div>
+        <div class="h">small reward · 1 point</div>
+        <div class="h">large reward · 10 points</div>
+        <div class="h">best option pays 80%</div>
+        <div class="c" style="background:var(--green-soft)"><b>Reliable, low stakes</b><span>50 trials</span></div>
+        <div class="c" style="background:var(--green-soft)"><b>Reliable, high stakes</b><span>50 trials</span></div>
+        <div class="h">best option pays 60%</div>
+        <div class="c" style="background:var(--warm-soft)"><b>Noisy, low stakes</b><span>50 trials</span></div>
+        <div class="c" style="background:var(--warm-soft)"><b>Noisy, high stakes</b><span>50 trials</span></div>
+      </div>
+      <figcaption><strong>The 2 × 2 design.</strong> 200 trials in four blocks of 50, crossing how reliable the feedback is
+        with how large the reward is. Participants also complete questionnaires on trait anxiety (STAI-Y), sleep quality
+        (PSQI) and chronotype (MEQ).</figcaption>
+    </figure>
+
+    <article class="prose">
+      <h2>Two models of the same choices</h2>
+      <p><strong>A reinforcement-learning model.</strong> A five-parameter model in which each participant updates the
+        value of an option after every outcome. Crucially, it has <em>separate learning rates</em> for high-incentive
+        and low-incentive blocks (α<sub>high</sub> and α<sub>low</sub>). The hypothesis becomes a statement about
+        parameters: for anxious participants, does α<sub>high</sub> recover what α<sub>low</sub> loses under noise?</p>
+      <p><strong>A drift-diffusion model.</strong> Choices also come with reaction times. In a DDM, evidence for
+        "this is the best option" accumulates noisily until it hits one of two boundaries: pick the currently best option,
+        or pick another. The <em>drift rate</em> <i>v</i>
+        measures how clearly the participant can tell the options apart, which gives a second, independent read on
+        learning.</p>
+    </article>
+
+    <figure class="figure">
+      <div class="svg-box" data-illus="ddm"></div>
+      <figcaption><strong>The drift-diffusion model, simulated.</strong> Each trace is one simulated decision starting
+        at <i>z</i>. A larger drift rate <i>v</i> means faster and more accurate choices. The histograms show when each
+        boundary is reached across 3,000 simulated trials.</figcaption>
+    </figure>
+
+    <article class="prose">
+      <h2>Making the conclusions trustworthy</h2>
+      <p>Both models are fitted hierarchically, so each participant's parameters are informed by the group. That matters
+        with a modest number of trials per condition. Our robustness plan checks the models before believing them:</p>
+      <ul>
+        <li><strong>Parameter recovery:</strong> simulate data from known parameters, refit, and check that the
+          parameters come back.</li>
+        <li><strong>Posterior predictive checks:</strong> the fitted model should reproduce the real learning curves
+          and reaction-time distributions.</li>
+        <li><strong>Model comparison</strong> with WAIC and LOO, against simpler alternatives.</li>
+        <li><strong>Covariate control,</strong> so that an anxiety effect is not just a sleep or chronotype effect in
+          disguise.</li>
+      </ul>
+    </article>
+
+    <nav class="pager">
+      <a href="policy-gradients.html"><small>Previous</small>← VPG vs TRPO vs PPO</a>
+      <a class="next" href="imc.html"><small>Next</small>Quant trading internship at IMC →</a>
+    </nav>
+  </main>
+
+  <footer class="footer">Achyuth Harikrishna Warrier · <a href="mailto:achyuth.hw@gmail.com">achyuth.hw@gmail.com</a></footer>
+  <script src="../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chromatic Neighbours · Achyuth Warrier</title>
+  <meta name="description" content="A proof that the Chromatic Neighbours puzzle (Griddle #12, 2026) has a unique optimal colouring with 3,268 green cells.">
+  <link rel="stylesheet" href="../style.css">
+  <script>(function () { try { var t = localStorage.getItem("theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {} })();</script>
+</head>
+<body>
+  <nav class="topnav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../index.html">Achyuth Warrier</a>
+      <div class="nav-links">
+        <a href="../index.html#research">Research</a>
+        <a class="opt" href="../index.html#building">Building</a>
+        <a class="opt" href="../index.html#puzzles">Puzzles</a>
+        <a href="../about.html">About</a>
+        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">◐</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <p class="crumbs"><a href="../index.html#puzzles">← All work</a></p>
+
+    <header class="page-hero">
+      <p class="kicker">Puzzles · Griddle #12 of 2026, the final one</p>
+      <h1>Chromatic Neighbours</h1>
+      <p class="lede">A 99 × 99 grid is coloured grey and green. No two green cells may share an edge, and every green
+        cell must share a corner with exactly two other green cells. What is the most green cells you can have, and how
+        many colourings achieve it?</p>
+      <div class="callout green">
+        <p><strong>Answer:</strong> at most <strong>3,268</strong> green cells, and exactly <strong>one</strong>
+          colouring achieves it. I proved both.</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn primary" href="../assets/chromatic-neighbours.pdf">Read the full proof (PDF)</a>
+      </div>
+    </header>
+
+    <figure class="figure" style="max-width:760px;margin-left:auto;margin-right:auto">
+      <div class="canvas-box" style="aspect-ratio: 1 / 1" data-illus="chromatic" data-k="2"></div>
+      <div class="controls">
+        <label>k <input type="range" min="0" max="16" step="1" value="2" data-role="k"></label>
+        <span class="readout">grid <span data-out="n"></span></span>
+        <span class="readout">green cells: <span data-out="count"></span></span>
+        <span class="readout" data-out="formula"></span>
+        <span class="readout" data-out="valid"></span>
+      </div>
+      <figcaption><strong>The optimal colouring R<sub>k</sub></strong> for an <i>n</i> × <i>n</i> grid with
+        <i>n</i> = 6<i>k</i> + 3. Drag to <i>k</i> = 16 for the actual 99 × 99 answer. Your browser builds each
+        colouring from the construction below, then checks every cell against the rules and counts the green cells.</figcaption>
+    </figure>
+
+    <article class="prose">
+      <h2>The construction</h2>
+      <p>Write <i>n</i> = 6<i>k</i> + 3 (for 99, <i>k</i> = 16). The answer is built from <strong>rings</strong>:</p>
+      <ul>
+        <li>Ring <i>i</i> lives on the border of the sub-square that starts at cell (3<i>i</i>, 3<i>i</i>) and has side
+          <i>m</i> = <i>n</i> − 6<i>i</i>. Along each side, alternate cells of the outer two rows are green, staggered
+          so each green cell touches the next one at a corner. That makes a closed loop of 4<i>m</i> − 12 cells, each
+          with exactly two diagonal partners.</li>
+        <li>Each ring uses two layers of cells and leaves the third layer grey, so neighbouring rings never touch.</li>
+        <li>Finally, the four cells around the centre form a small diamond.</li>
+      </ul>
+      <p>For <i>n</i> = 99 the ring sides are 99, 93, …, 9, which gives 4 · 864 − 16 · 12 + 4 = <strong>3,268</strong>
+        green cells. In general the count is <i>f</i>(<i>k</i>) = 12<i>k</i>² + 12<i>k</i> + 4.</p>
+
+      <h2>Why nothing beats it</h2>
+      <p>The proof works with a slightly more general object. Call a set of cells <em>admissible</em> if no two share
+        an edge and each shares a corner with at most two others, and let Φ(<i>S</i>) count the pairs of cells that
+        share a corner. For a valid colouring every green cell has exactly two partners, so Φ equals the number of green
+        cells. The theorem is that Φ(<i>S</i>) ≤ <i>f</i>(<i>k</i>) for every admissible <i>S</i>, with equality only
+        for R<sub>k</sub>.</p>
+      <ol>
+        <li><strong>Peel off a frame.</strong> The outer three layers of cells form a frame around an inner grid of
+          side <i>n</i> − 6, which is again of the form 6(<i>k</i> − 1) + 3. A lemma about which corners two cells can
+          share shows that every pair is either inside the inner grid or involves a frame cell, so Φ(<i>S</i>) =
+          <i>P</i> + Φ(<i>S</i><sub>in</sub>).</li>
+        <li><strong>Bound the frame by counting corners.</strong> Count the grid points on the square loop at depth 2
+          that the set touches, and compare with partner counts layer by layer. The touched points number at most
+          4(<i>n</i> − 4), one corner term adds at most 4, and every other term is subtracted and nonnegative, so <i>P</i> ≤ 4(<i>n</i> − 4) + 4 = 24<i>k</i>.</li>
+        <li><strong>Induct.</strong> Φ(<i>S</i>) ≤ 24<i>k</i> + <i>f</i>(<i>k</i> − 1) = <i>f</i>(<i>k</i>). The base
+          case <i>n</i> = 3 is a short check: at most 4 pairs, achieved only by the diamond.</li>
+      </ol>
+
+      <h2>Why it is unique</h2>
+      <p>If a set achieves the bound, every inequality in the argument must be tight. Tightness forces the inner grid to
+        be R<sub><i>k</i>−1</sub> by induction, forces every point of the depth-2 loop to be touched, and pins down what
+        happens at each corner. Working along one side from a corner, these conditions leave exactly one way to place
+        the cells: the new outer ring.</p>
+
+      <h2>Checking by computer</h2>
+      <p>Independently of the proof, a transfer-matrix computation of the maximum confirms the formula for
+        <i>n</i> = 3, 9, 15 and 21.</p>
+    </article>
+
+    <nav class="pager">
+      <a href="mini-mips.html"><small>Previous</small>← MINI-MIPS</a>
+      <a class="next" href="../index.html"><small>Back to</small>All work →</a>
+    </nav>
+  </main>
+
+  <footer class="footer">Achyuth Harikrishna Warrier · <a href="mailto:achyuth.hw@gmail.com">achyuth.hw@gmail.com</a></footer>
+  <script src="../assets/site.js"></script>
+</body>
+</html>

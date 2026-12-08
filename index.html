@@ -4,292 +4,232 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Achyuth Warrier</title>
-  <meta name="description" content="Achyuth Harikrishna Warrier, CSE undergraduate at IIT Kanpur. Theoretical computer science, random graphs, probability, and machine learning.">
+  <meta name="description" content="Achyuth Harikrishna Warrier: CSE undergraduate at IIT Kanpur working on random graphs, randomized algorithms and learning under uncertainty.">
   <link rel="stylesheet" href="style.css">
-  <script>
-    // Apply saved theme before paint to avoid a flash.
-    (function () {
-      var t = localStorage.getItem("theme");
-      if (t) document.documentElement.setAttribute("data-theme", t);
-    })();
-  </script>
+  <script>(function () { try { var t = localStorage.getItem("theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {} })();</script>
 </head>
 <body>
   <nav class="topnav">
     <div class="wrap nav-inner">
-      <a class="brand" href="#top">Achyuth Warrier</a>
+      <a class="brand" href="index.html">Achyuth Warrier</a>
       <div class="nav-links">
         <a href="#research">Research</a>
-        <a href="#experience">Experience</a>
-        <a href="#projects">Projects</a>
-        <a href="#puzzles">Puzzles</a>
-        <a href="#achievements">Achievements</a>
+        <a class="opt" href="#building">Building</a>
+        <a class="opt" href="#puzzles">Puzzles</a>
+        <a href="about.html">About</a>
         <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">◐</button>
       </div>
     </div>
   </nav>
 
-  <main class="wrap" id="top">
+  <main class="wrap">
 
-    <!-- ===================== INTRO ===================== -->
-    <header class="intro">
-      <!-- PHOTO: replace this div with  <img class="photo" src="assets/photo.jpg" alt="Achyuth Warrier">  -->
-      <div class="photo photo-placeholder" aria-hidden="true">AW</div>
-
-      <div class="intro-text">
-        <h1>Achyuth Harikrishna Warrier</h1>
-        <p class="subtitle">B.Tech, Computer Science and Engineering · IIT Kanpur (2023–2027)<br>
-          Minors in Economics and Cognitive Science</p>
-        <p class="links">
-          <a href="mailto:achyuth.hw@gmail.com">achyuth.hw@gmail.com</a>
-          <span class="sep">·</span>
-          <a href="https://github.com/starwizard2005">GitHub</a>
-          <span class="sep">·</span>
-          <a href="https://www.linkedin.com/in/achyuth-h-warrier-a83923288/">LinkedIn</a>
-        </p>
+    <!-- ===================== HERO ===================== -->
+    <header class="hero">
+      <div>
+        <div class="hero-id">
+          <!-- PHOTO: replace this div with  <img class="photo" src="assets/photo.jpg" alt="Achyuth Warrier">  -->
+          <div class="photo photo-placeholder" aria-hidden="true">AW</div>
+          <div class="where"><strong>B.Tech, Computer Science &amp; Engineering</strong><br>IIT Kanpur, 2023–27 · Minors in Economics and Cognitive Science</div>
+        </div>
+        <h1>Achyuth Warrier</h1>
+        <p class="tagline">I like <strong>randomness</strong>: the moment a random graph suddenly connects, how fast a rumour
+          spreads through a network, and what it even means for an object to be "random". Lately I've also been working on
+          <strong>learning under uncertainty</strong>, in reinforcement-learning agents and in people.</p>
+        <p class="tagline">I'm looking for <strong>research internships for summer 2027</strong>.</p>
+        <div class="btn-row">
+          <a class="btn primary" href="mailto:achyuth.hw@gmail.com">Email me</a>
+          <a class="btn" href="https://github.com/starwizard2005">GitHub</a>
+          <a class="btn" href="https://www.linkedin.com/in/achyuth-h-warrier-a83923288/">LinkedIn</a>
+          <a class="btn" href="about.html">About me</a>
+        </div>
       </div>
+      <figure class="hero-figure" data-illus="hero" aria-label="Animation: a random graph gains edges and a giant connected component, highlighted, emerges">
+        <figcaption><span class="mono" data-out="c">c = np = 0.00</span><span data-out="giant"></span></figcaption>
+      </figure>
     </header>
 
-    <section class="about">
-      <p>I'm a final-year undergraduate in Computer Science and Engineering at IIT Kanpur. My core interests are in
-        <strong>theoretical computer science and mathematics</strong>, especially randomness: random graphs, probabilistic
-        combinatorics, randomized algorithms and the different ways of making "random" precise. More recently I've grown
-        interested in <strong>machine learning</strong>, particularly reinforcement learning and computational models
-        of how people learn and decide under uncertainty.</p>
-      <p>I'm looking for <strong>research internships for summer 2027</strong>.</p>
-    </section>
-
-    <section id="interests">
-      <h2>Research interests</h2>
-      <ul class="tags">
-        <li>Random graphs &amp; probabilistic combinatorics</li>
-        <li>Randomized algorithms &amp; concentration of measure</li>
-        <li>Algorithmic randomness &amp; Kolmogorov complexity</li>
-        <li>Graph theory &amp; games on graphs</li>
-        <li>Reinforcement learning</li>
-        <li>Computational models of decision-making</li>
-      </ul>
-    </section>
-
     <!-- ===================== RESEARCH ===================== -->
-    <section id="research">
-      <h2>Research &amp; research projects</h2>
+    <section class="section" id="research">
+      <div class="section-head">
+        <h2>Research</h2>
+        <p>Theory first: random graphs, randomized algorithms and games on graphs, plus a growing interest in machine learning.</p>
+      </div>
+      <div class="cards two">
+        <a class="card wide" href="projects/random-graphs.html">
+          <div class="thumb" data-illus="gnp" data-mini></div>
+          <div class="card-body">
+            <p class="kicker">Undergraduate research · Jan – Nov 2025</p>
+            <h3>Infinite Graphs and Randomness</h3>
+            <p>What does it mean for a graph to be random? Two semesters with Prof. Satyadev Nandakumar following that
+              question through Erdős–Rényi thresholds, quasi-random Paley graphs, the infinite Rado graph and
+              Kolmogorov complexity.</p>
+            <ul class="chips"><li>random graphs</li><li>probabilistic method</li><li>Rado graph</li><li>Kolmogorov complexity</li></ul>
+            <span class="card-cta">Explore the project →</span>
+          </div>
+        </a>
 
-      <article class="entry featured">
-        <div class="entry-head">
-          <h3>Infinite Graphs and Randomness</h3>
-          <span class="date">Jan 2025 – Nov 2025</span>
-        </div>
-        <p class="meta">Undergraduate Project (CS496/CS497) · Advisor: Prof. Satyadev Nandakumar · with Ashik Stenny</p>
-        <p>A two-semester project on what it means for a graph to be "random", looked at probabilistically, structurally
-          and in the infinite limit.</p>
-        <ul>
-          <li>Proved classical threshold results for the Erdős–Rényi model <i>G</i>(<i>n</i>,&nbsp;<i>p</i>):
-            Ramsey bounds 2<sup><i>n</i>/2</sup> &lt; <i>R</i>(<i>n</i>) ≤ 2<sup>2<i>n</i>−3</sup> via the probabilistic
-            method, connectivity and giant-component thresholds, and the subgraph-containment exponent
-            <i>n</i><sup>−1/<i>m</i>(<i>H</i>)</sup>.</li>
-          <li>Studied <i>n</i>-existentially closed graphs and quasi-randomness, the Chung–Graham–Wilson equivalent
-            properties, and showed Paley graphs are quasi-random.</li>
-          <li>Worked through the Rado graph: almost-sure uniqueness of <i>G</i>(ℕ,&nbsp;<i>p</i>) via back-and-forth,
-            universality, and explicit constructions.</li>
-          <li>Explored the link to algorithmic randomness: Kolmogorov-random (incompressible) graphs and the
-            incompressibility method.</li>
-        </ul>
-        <p class="entry-links">
-          <a href="https://github.com/starwizard2005/Infinite-Random-Graphs">Report, slides &amp; summary (GitHub)</a>
-        </p>
-      </article>
+        <a class="card" href="projects/rumour-spreading.html">
+          <div class="thumb" data-illus="rumour" data-mini data-protocol="push"></div>
+          <div class="card-body">
+            <p class="kicker">Randomized algorithms · CS648 · 2026</p>
+            <h3>How fast does a rumour spread?</h3>
+            <p>Push, pull and push&amp;pull gossip: all finish in O(log n) rounds, but combining them cuts the messages
+              from Θ(n log n) to O(n log log n).</p>
+            <ul class="chips"><li>gossip protocols</li><li>Chernoff bounds</li><li>simulation</li></ul>
+          </div>
+        </a>
 
-      <article class="entry">
-        <div class="entry-head">
-          <h3>Rumour Spreading on Graphs</h3>
-        </div>
-        <p class="meta">CS648 Randomized Algorithms · course project with Pal Ajay Ramsagar, Spandan Pati and Vedhanth Balasubramanian</p>
-        <p>Analysed the push, pull and push–pull protocols for spreading a rumour through a network. We bounded the
-          spreading time using Chernoff bounds and negatively associated random variables.</p>
-      </article>
+        <a class="card" href="projects/neighbourhood-stability.html">
+          <div class="thumb" data-illus="seatmini"></div>
+          <div class="card-body">
+            <p class="kicker">Games on graphs · CS698I · 2026</p>
+            <h3>Neighbourhood-stable seating</h3>
+            <p>Seat guests so that no two neighbours would both rather swap. When is that possible, and how fast can we
+              find such a seating?</p>
+            <ul class="chips"><li>graph theory</li><li>stability</li><li>algorithms</li></ul>
+          </div>
+        </a>
 
-      <article class="entry">
-        <div class="entry-head">
-          <h3>Neighbourhood-Stable Seating Assignments</h3>
-        </div>
-        <p class="meta">CS698I · Prof. Sunil Simon · with Ashik Stenny</p>
-        <p>Studied and presented work on assigning agents to the vertices of a graph when each agent cares about its
-          neighbours: when stable arrangements exist, and how hard they are to find.</p>
-      </article>
+        <a class="card" href="projects/policy-gradients.html">
+          <div class="thumb" data-illus="ppobars" data-mini></div>
+          <div class="card-body">
+            <p class="kicker">Reinforcement learning · CS778</p>
+            <h3>VPG vs TRPO vs PPO, from scratch</h3>
+            <p>Three policy-gradient methods implemented in PyTorch and compared on MuJoCo HalfCheetah and Walker2d over
+              a million environment steps.</p>
+            <ul class="chips"><li>PyTorch</li><li>MuJoCo</li><li>trust regions</li></ul>
+          </div>
+        </a>
 
-      <article class="entry">
-        <div class="entry-head">
-          <h3>Policy-Gradient Methods: VPG, TRPO and PPO</h3>
-        </div>
-        <p class="meta">CS778 · course project</p>
-        <p>Implemented and compared vanilla policy gradient, trust-region policy optimisation and proximal policy
-          optimisation on MuJoCo continuous-control tasks.</p>
-      </article>
-
-      <article class="entry">
-        <div class="entry-head">
-          <h3>Anxiety, Sleep and Learning under Uncertainty</h3>
-          <span class="date">2025–26</span>
-        </div>
-        <p class="meta">BSE662 Decision Making and the Brain · Team Sodium (6 members)</p>
-        <p>Designed a probabilistic reversal-learning study that crosses noise level (80% vs 60% reward) with incentive
-          size, to test whether larger rewards help high-trait-anxiety individuals learn under uncertainty, and whether
-          sleep quality moderates the effect.</p>
-        <p>I co-wrote the modelling and robustness plan:</p>
-        <ul>
-          <li>a hierarchical Bayesian reinforcement-learning model with incentive-specific learning rates</li>
-          <li>a hierarchical drift-diffusion model of choice</li>
-          <li>parameter recovery, posterior predictive checks, and WAIC/LOO model comparison</li>
-        </ul>
-      </article>
+        <a class="card" href="projects/anxiety-learning.html">
+          <div class="thumb" data-illus="ddm" data-mini></div>
+          <div class="card-body">
+            <p class="kicker">Computational cognitive science · BSE662</p>
+            <h3>Anxiety, sleep and learning under uncertainty</h3>
+            <p>Do bigger rewards help anxious people learn from noisy feedback? A reversal-learning study analysed with
+              hierarchical Bayesian RL and drift-diffusion models.</p>
+            <ul class="chips"><li>Bayesian modelling</li><li>RL models</li><li>DDM</li></ul>
+          </div>
+        </a>
+      </div>
     </section>
 
-    <!-- ===================== EXPERIENCE ===================== -->
-    <section id="experience">
-      <h2>Experience</h2>
-      <article class="entry">
-        <div class="entry-head">
-          <h3>IMC Trading: Quantitative Trading Intern</h3>
-          <span class="date">May – Jul 2026</span>
-        </div>
-        <p class="meta">Amsterdam, Netherlands</p>
-        <ul>
-          <li>Modelled lead–lag relationships in price and implied-volatility space, using cross-correlation,
-            Hayashi–Yoshida synchronisation and OLS hedge ratios.</li>
-          <li>Built a reusable cross-asset signal discovery and evaluation framework over 6 months of order-book data,
-            covering signal generation, execution simulation and PnL attribution. Signals were validated with
-            walk-forward testing.</li>
-          <li>Cut backtesting and parameter-search time from 4.5+ hours to 15 minutes (18×) using Parquet, Polars and
-            Dremio SQL over 15.6M order-book rows per day.</li>
-          <li>Detected market regimes using microstructure and toxicity features.</li>
-        </ul>
-      </article>
-    </section>
+    <!-- ===================== BUILDING ===================== -->
+    <section class="section" id="building">
+      <div class="section-head">
+        <h2>Industry &amp; building</h2>
+        <p>Trading research, a product of my own, and systems work from processors up to web platforms.</p>
+      </div>
+      <div class="cards two">
+        <a class="card wide" href="projects/imc.html">
+          <div class="thumb" data-illus="leadlag" data-mini></div>
+          <div class="card-body">
+            <p class="kicker">IMC Trading, Amsterdam · Summer 2026</p>
+            <h3>Quant trading internship</h3>
+            <p>Lead–lag signals across assets, a reusable signal-research framework, and backtests that went from 4.5
+              hours to 15 minutes.</p>
+            <ul class="chips"><li>market microstructure</li><li>Polars</li><li>signal research</li></ul>
+            <span class="card-cta">Read more →</span>
+          </div>
+        </a>
 
-    <!-- ===================== PROJECTS ===================== -->
-    <section id="projects">
-      <h2>Projects</h2>
-      <div class="grid">
-        <article class="card">
-          <h3>FINN</h3>
-          <p>A finance app I built for quant-minded investing, using Next.js and deployed on Vercel.</p>
-          <p class="entry-links">
-            <a href="https://finn-blond.vercel.app">Live app</a> ·
-            <a href="https://github.com/starwizard2005/finn">Code</a>
-          </p>
-        </article>
-        <article class="card">
-          <h3>Sahara</h3>
-          <p class="meta">CS253 Software Engineering</p>
-          <p>A full-stack course-management platform for 250+ users. It has a Next.js frontend, a FastAPI and
-            PostgreSQL backend with 100+ REST endpoints, WebSocket chat, and a skill-overlap algorithm that assigns
-            TAs to teams.</p>
-          <p class="entry-links"><a href="https://github.com/EnivNaqSevraqf/sahara">Code</a></p>
-        </article>
-        <article class="card">
-          <h3>GemOS</h3>
-          <p class="meta">CS330 Operating Systems</p>
-          <p>Systems programming on a teaching OS:</p>
-          <ul>
-            <li>a shell with pipes and a syscall tracer</li>
-            <li>mmap/mremap and a malloc/free allocator</li>
-            <li>round-robin scheduling</li>
-            <li>threads with spinlocks and semaphores</li>
-          </ul>
-        </article>
-        <article class="card">
-          <h3>MINI-MIPS</h3>
-          <p class="meta">CS220 Computer Organisation</p>
-          <p>A single-cycle 32-bit processor in Verilog supporting 40+ instructions, with an IEEE-754 floating-point
-            adder/subtractor.</p>
-          <p class="entry-links"><a href="https://github.com/starwizard2005/CS220_MINI_MIPS">Code</a></p>
-        </article>
+        <a class="card" href="projects/finn.html">
+          <div class="thumb" data-illus="finnmini"></div>
+          <div class="card-body">
+            <p class="kicker">Product · 2026</p>
+            <h3>FINN</h3>
+            <p>A mobile-first investment agent: what changed in your portfolio, why it matters, and who in your network
+              to call. Every claim is grounded in primary sources.</p>
+            <ul class="chips"><li>Next.js</li><li>LLMs</li><li>Indian equities</li></ul>
+          </div>
+        </a>
+
+        <a class="card" href="projects/sahara.html">
+          <div class="thumb" data-illus="saharamini"></div>
+          <div class="card-body">
+            <p class="kicker">Software engineering · CS253</p>
+            <h3>Sahara</h3>
+            <p>A full-stack course-management platform for 250+ users, with real-time chat and automatic TA-to-team
+              matching.</p>
+            <ul class="chips"><li>Next.js</li><li>FastAPI</li><li>PostgreSQL</li></ul>
+          </div>
+        </a>
+
+        <a class="card" href="projects/gemos.html">
+          <div class="thumb" data-illus="gantt" data-mini></div>
+          <div class="card-body">
+            <p class="kicker">Operating systems · CS330 · 2025</p>
+            <h3>GemOS</h3>
+            <p>Systems programming on a teaching OS: a shell with pipes, a syscall tracer, memory mapping, an allocator,
+              scheduling and synchronisation.</p>
+            <ul class="chips"><li>C</li><li>kernels</li><li>concurrency</li></ul>
+          </div>
+        </a>
+
+        <a class="card" href="projects/mini-mips.html">
+          <div class="thumb" data-illus="mipsmini"></div>
+          <div class="card-body">
+            <p class="kicker">Computer architecture · CS220 · 2025</p>
+            <h3>MINI-MIPS</h3>
+            <p>A 32-bit single-cycle MIPS-style processor in Verilog, with about 40 instructions and an IEEE-754
+              floating-point adder.</p>
+            <ul class="chips"><li>Verilog</li><li>datapaths</li><li>floating point</li></ul>
+          </div>
+        </a>
       </div>
     </section>
 
     <!-- ===================== PUZZLES ===================== -->
-    <section id="puzzles">
-      <h2>Puzzles</h2>
-      <p>I enjoy mathematical puzzles, especially <strong>Griddles</strong> and the <strong>Jane Street</strong> monthly
-        puzzles. They're short problems where a clean argument beats brute force, which is the same thing I like about
-        combinatorics.</p>
-
-      <article class="entry featured">
-        <div class="entry-head">
-          <h3>Chromatic Neighbours</h3>
-          <span class="date">Griddle #12, 2026 (the final one)</span>
-        </div>
-        <p>Colour cells of a 99 × 99 grid green so that:</p>
-        <ul>
-          <li>no two green cells share an edge</li>
-          <li>every green cell has exactly two green diagonal neighbours</li>
-        </ul>
-        <p>What is the largest possible number of green cells?</p>
-        <p>I proved the maximum is <strong>3268</strong>, attained by a <strong>unique</strong> colouring: 16 nested
-          rings around a central diamond.</p>
-        <ul>
-          <li><strong>Optimality:</strong> induction on <i>n</i> = 6<i>k</i> + 3, giving
-            <i>f</i>(<i>k</i>) = 12<i>k</i><sup>2</sup> + 12<i>k</i> + 4.</li>
-          <li><strong>Uniqueness:</strong> a separate argument shows the optimal colouring is the only one.</li>
-          <li><strong>Computer check:</strong> a transfer-matrix count confirms the formula for <i>n</i> = 3, 9, 15
-            and 21.</li>
-        </ul>
-        <p class="entry-links"><a href="assets/chromatic-neighbours.pdf">Read the proof (PDF)</a></p>
-      </article>
-
-      <ul class="plain">
-        <li><strong>2nd of 400+</strong> at the Jane Street Estimathon, 2026</li>
-      </ul>
+    <section class="section" id="puzzles">
+      <div class="section-head">
+        <h2>Puzzles</h2>
+        <p>Griddles and the Jane Street monthly puzzles: short problems where a clean argument beats brute force.</p>
+      </div>
+      <div class="cards">
+        <a class="card wide" href="projects/chromatic-neighbours.html">
+          <div class="thumb" data-illus="chromatic" data-k="3" data-mini></div>
+          <div class="card-body">
+            <p class="kicker">Griddle #12 of 2026, the final one</p>
+            <h3>Chromatic Neighbours</h3>
+            <p>Colour cells of a 99 × 99 grid green so that no two green cells share an edge and every green cell
+              touches exactly two others at a corner. I proved the maximum is <strong>3,268</strong> and that exactly one
+              colouring achieves it.</p>
+            <ul class="chips"><li>combinatorics</li><li>induction</li><li>proof</li></ul>
+            <span class="card-cta">See the colouring and the proof →</span>
+          </div>
+        </a>
+      </div>
     </section>
 
-    <!-- ===================== ACHIEVEMENTS ===================== -->
-    <section id="achievements">
-      <h2>Academic achievements</h2>
-      <ul class="plain">
-        <li><strong>CGPA 9.1/10</strong> at IIT Kanpur; Academic Excellence Award, 2023–24</li>
-        <li><strong>JEE Advanced 2023:</strong> All India Rank 199 among 200,000+ candidates</li>
-        <li><strong>JEE Main 2023:</strong> All India Rank 249 among 1.5 million candidates</li>
-        <li><strong>IOQM 2021:</strong> one of the top 1,115 qualifiers out of 50,000+; appeared for INMO 2021</li>
-        <li><strong>NSEP &amp; NSEA 2022</strong> (Physics and Astronomy olympiads): top 1% in the state</li>
-        <li><strong>KVPY Fellow</strong> (All India Rank 883, 2021) · <strong>NTSE Scholar</strong> (2021)</li>
-        <li><strong>Codeforces Candidate Master</strong>, peak rating 1939</li>
-        <li><strong>IMC Launchpad 2025:</strong> one of 25 students selected from India</li>
-      </ul>
+    <!-- ===================== NUMBERS ===================== -->
+    <section class="section" id="numbers">
+      <div class="section-head">
+        <h2>Along the way</h2>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="num">199</div><div class="lbl">All India Rank, JEE Advanced 2023, among 200,000+ candidates</div></div>
+        <div class="stat"><div class="num">9.1<small> / 10</small></div><div class="lbl">CGPA at IIT Kanpur; Academic Excellence Award 2023–24</div></div>
+        <div class="stat"><div class="num">1939</div><div class="lbl">Peak Codeforces rating (Candidate Master)</div></div>
+        <div class="stat"><div class="num">2nd<small> / 400+</small></div><div class="lbl">Jane Street Estimathon, 2026</div></div>
+      </div>
+      <p class="more-link"><a href="about.html">Olympiads, awards, teaching and coursework →</a></p>
     </section>
 
-    <section id="teaching">
-      <h2>Teaching &amp; mentoring</h2>
-      <ul class="plain">
-        <li>Tutor, ESO207 Data Structures and Algorithms, IIT Kanpur (2026 – present)</li>
-        <li>Project mentor, AlgoNexus (Association for Computing Activities): taught dynamic programming and graph
-          algorithms to 32 first-year students (2025)</li>
-        <li>Academic mentor for first-year Fundamentals of Computing (ESC111/112), 2024–25</li>
-      </ul>
+    <!-- ===================== CONTACT ===================== -->
+    <section class="contact" id="contact">
+      <div>
+        <h2>Let's talk</h2>
+        <p>I'm looking for research internships for summer 2027 in theoretical CS, probability or machine learning.</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn primary" href="mailto:achyuth.hw@gmail.com">achyuth.hw@gmail.com</a>
+        <a class="btn" href="https://www.linkedin.com/in/achyuth-h-warrier-a83923288/">LinkedIn</a>
+      </div>
     </section>
-
-    <section id="coursework">
-      <h2>Selected coursework</h2>
-      <p class="coursework">Randomized Algorithms · Algorithms II · Theory of Computation · Discrete Mathematics ·
-        Probability and Logic · Linear Algebra · Introduction to Machine Learning (Outstanding grade) ·
-        Operating Systems · Computer Networks (Outstanding grade)</p>
-    </section>
-
   </main>
 
-  <footer class="wrap footer">
-    <p>Achyuth Harikrishna Warrier · <a href="mailto:achyuth.hw@gmail.com">achyuth.hw@gmail.com</a></p>
-  </footer>
-
-  <script>
-    document.getElementById("theme-toggle").addEventListener("click", function () {
-      var root = document.documentElement;
-      var current = root.getAttribute("data-theme") ||
-        (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-      var next = current === "dark" ? "light" : "dark";
-      root.setAttribute("data-theme", next);
-      localStorage.setItem("theme", next);
-    });
-  </script>
+  <footer class="footer">Achyuth Harikrishna Warrier · IIT Kanpur</footer>
+  <script src="assets/site.js"></script>
 </body>
 </html>

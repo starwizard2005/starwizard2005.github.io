@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Infinite Graphs and Randomness · Achyuth Warrier</title>
+  <meta name="description" content="Undergraduate research project at IIT Kanpur on what it means for a graph to be random: Erdős–Rényi thresholds, quasi-random Paley graphs, the Rado graph and Kolmogorov complexity.">
+  <link rel="stylesheet" href="../style.css">
+  <script>(function () { try { var t = localStorage.getItem("theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {} })();</script>
+</head>
+<body>
+  <nav class="topnav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../index.html">Achyuth Warrier</a>
+      <div class="nav-links">
+        <a href="../index.html#research">Research</a>
+        <a class="opt" href="../index.html#building">Building</a>
+        <a class="opt" href="../index.html#puzzles">Puzzles</a>
+        <a href="../about.html">About</a>
+        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">◐</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <p class="crumbs"><a href="../index.html#research">← All work</a></p>
+
+    <header class="page-hero">
+      <p class="kicker">Undergraduate research project · CS496 / CS497 · Jan – Nov 2025</p>
+      <h1>Infinite Graphs and Randomness</h1>
+      <p class="lede">What does it mean for a graph to be "random"? Over two semesters, Ashik Stenny and I followed that
+        question from three directions: probabilistic, structural and infinite. We then looked at it once more through
+        the lens of incompressibility.</p>
+      <ul class="facts">
+        <li><b>Advisor</b>Prof. Satyadev Nandakumar</li>
+        <li><b>With</b>Ashik Stenny</li>
+        <li><b>Output</b>Three talks and a survey report</li>
+        <li><b>Main text</b>Bonato, <i>A Course on the Web Graph</i></li>
+      </ul>
+      <div class="btn-row">
+        <a class="btn primary" href="https://github.com/starwizard2005/Infinite-Random-Graphs">Report &amp; slides on GitHub</a>
+      </div>
+    </header>
+
+    <figure class="figure">
+      <div class="canvas-box" style="aspect-ratio: 16 / 9" data-illus="gnp"></div>
+      <div class="controls">
+        <label>average degree c = np <input type="range" min="0" max="6" step="0.02" value="1.2" data-role="c"></label>
+        <span class="readout">c = <span data-out="c">1.20</span></span>
+        <span class="readout">largest component: <span data-out="giant"></span></span>
+        <span class="readout">isolated: <span data-out="isolated"></span></span>
+        <span class="readout">connected: <span data-out="connected"></span></span>
+        <button data-role="resample">new sample</button>
+      </div>
+      <figcaption><strong>Try it.</strong> A random graph <i>G</i>(<i>n</i>, <i>p</i>) on <i>n</i> = 120 vertices,
+        where each possible edge is present independently with probability <i>p</i> = <i>c</i>/<i>n</i>. Near
+        <i>c</i> = 1 a <span style="color:var(--accent)">giant component</span> suddenly appears. Near
+        <i>c</i> = ln <i>n</i> ≈ 4.8 the last isolated vertices join and the graph becomes connected.</figcaption>
+    </figure>
+
+    <article class="prose">
+      <p>Each theorem here is a classical result from the literature. Our work was to understand these results deeply:
+        we proved them ourselves, connected the different notions of randomness, and presented them to our advisor in
+        a series of talks that ended in a survey report.</p>
+
+      <h2>1 · Finite random graphs</h2>
+      <p>In the Erdős–Rényi model <i>G</i>(<i>n</i>, <i>p</i>), each of the (<i>n</i> choose 2) possible edges is
+        present independently with probability <i>p</i>. A property holds <em>asymptotically almost surely</em> if its
+        probability tends to 1 as <i>n</i> grows. The striking feature is <strong>thresholds</strong>: many
+        properties switch from almost never to almost always in a narrow window of <i>p</i>.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Property</th><th>Threshold p<sub>c</sub>(n)</th></tr></thead>
+          <tbody>
+            <tr><td>A giant component appears</td><td>1 / <i>n</i></td></tr>
+            <tr><td>The graph is connected</td><td>log <i>n</i> / <i>n</i></td></tr>
+            <tr><td>Contains a copy of a fixed graph <i>H</i></td><td><i>n</i><sup>−1/<i>m</i>(<i>H</i>)</sup>, where
+              <i>m</i>(<i>H</i>) is the maximum edge-to-vertex ratio over subgraphs of <i>H</i></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>For subgraph containment, a first-moment argument shows that below the threshold the densest part of
+        <i>H</i> is expected to appear zero times. Above it, a second-moment argument shows copies appear almost surely.
+        The same probabilistic method gives Erdős's lower bound for Ramsey numbers: colour the edges of a complete graph
+        at random, and when <i>N</i> ≤ 2<sup><i>n</i>/2</sup> the expected number of monochromatic <i>n</i>-sets is
+        below 1, so</p>
+      <p style="text-align:center;font-size:1.1rem">2<sup><i>n</i>/2</sup> &lt; <i>R</i>(<i>n</i>) ≤ 2<sup>2<i>n</i>−3</sup>.</p>
+
+      <h2>2 · Graphs that behave randomly</h2>
+      <p>Some deterministic graphs look random. A graph is <strong><i>n</i>-existentially closed</strong>
+        (<i>n</i>-e.c.) if for any two disjoint vertex sets <i>A</i> and <i>B</i> with |<i>A</i> ∪ <i>B</i>| =
+        <i>n</i>, some other vertex is joined to everything in <i>A</i> and nothing in <i>B</i>. For constant
+        <i>p</i>, <i>G</i>(<i>n</i>, <i>p</i>) is <i>n</i>-e.c. almost surely, by a union bound.</p>
+      <p>Chung, Graham and Wilson showed that several very different-looking properties are equivalent for a graph
+        sequence: edge counts in every subset, four-cycle counts, induced-subgraph counts, co-degree regularity, and the
+        eigenvalue spectrum. A sequence with any one of them has all of them, and is called <strong>quasi-random</strong>.</p>
+    </article>
+
+    <div class="fig-row">
+      <figure class="figure">
+        <div class="svg-box" data-illus="paley"></div>
+        <figcaption><strong>The Paley graph P(13).</strong> Join <i>x</i> and <i>y</i> when <i>x</i> − <i>y</i> is a
+          nonzero square mod 13. Hover over a vertex. <span data-out="paley"></span></figcaption>
+      </figure>
+      <figure class="figure">
+        <div class="svg-box" data-illus="rado"></div>
+        <figcaption><strong>Rado's binary construction.</strong> Join <i>i</i> &lt; <i>j</i> when bit <i>i</i> of
+          <i>j</i> is 1. For <span style="color:var(--green)">A = {0, 1}</span> and <span style="color:var(--warm)">B =
+          {2}</span>, the witness is <span style="color:var(--accent)">11 = 1011₂</span>: joined to 0 and 1, not to 2.</figcaption>
+      </figure>
+    </div>
+
+    <article class="prose">
+      <p><strong>Paley graphs</strong> are the classic explicit example. For a prime power <i>q</i> ≡ 1 (mod 4), any
+        two vertices of <i>P<sub>q</sub></i> have exactly (<i>q</i> − 3)/2 vertices that are joined to both or to
+        neither. Summed over all pairs, the deviation from <i>q</i>/2 is <i>o</i>(<i>q</i><sup>3</sup>), so Paley graphs
+        are quasi-random. They are also <i>n</i>-e.c. once <i>q</i> &gt; <i>n</i><sup>2</sup>2<sup>2<i>n</i>−2</sup>.</p>
+
+      <h2>3 · The infinite random graph</h2>
+      <p>Now let the vertex set be ℕ and include each edge independently with probability <i>p</i>. Three facts
+        fit together:</p>
+      <ul>
+        <li>With probability 1 the graph is <strong>existentially closed</strong>: for every pair of finite disjoint
+          sets <i>A</i>, <i>B</i>, some vertex is joined to all of <i>A</i> and none of <i>B</i>.</li>
+        <li>Any two countable e.c. graphs are <strong>isomorphic</strong>. The proof is a back-and-forth argument:
+          extend a partial isomorphism one vertex at a time, alternating sides, and use the e.c. property to find a
+          correctly joined partner each time.</li>
+        <li>So, for every 0 &lt; <i>p</i> &lt; 1, almost every sample is the <em>same</em> graph: the
+          <strong>Rado graph</strong>. It is universal, meaning every countable graph appears in it as an induced
+          subgraph.</li>
+      </ul>
+      <p>Randomness, which usually produces variety, here produces a single object with probability 1.</p>
+
+      <h2>4 · Randomness as incompressibility</h2>
+      <p>We also looked, at an introductory level, at an algorithmic notion of randomness. The <strong>Kolmogorov
+        complexity</strong> of a string is the length of the shortest program that prints it. A graph on <i>n</i>
+        labelled vertices is a string of (<i>n</i> choose 2) adjacency bits, so a graph is <em>Kolmogorov-random</em>
+        when that string cannot be compressed much.</p>
+    </article>
+
+    <figure class="figure">
+      <div class="svg-box" data-illus="kolmo" style="max-width:640px;margin:0 auto"></div>
+      <figcaption><strong>Two adjacency matrices on 16 vertices</strong> (blue = edge). The left one has a one-line
+        description. The right one is a sample of <i>G</i>(16, 1/2); a typical sample has no description much shorter
+        than its 120 bits.</figcaption>
+    </figure>
+
+    <article class="prose">
+      <p>Incompressible graphs share the typical properties of <i>G</i>(<i>n</i>, 1/2): degrees near <i>n</i>/2,
+        diameter 2, and the <i>n</i>-e.c. property for small <i>n</i>. The reason is that any noticeable deviation could
+        be used to describe the graph more briefly. This is the <strong>incompressibility method</strong>: to show a
+        property holds for almost all graphs, show that any graph without it is compressible.</p>
+
+      <h2>Where I'd take it next</h2>
+      <p class="muted">These are open directions that came out of the exploration, not results.</p>
+      <ul>
+        <li><strong>Comparing notions of randomness.</strong> How do probabilistic, quasi- and algorithmic randomness
+          relate quantitatively? Which quasi-random properties follow from a given compression bound?</li>
+        <li><strong>Small explicit <i>n</i>-e.c. graphs.</strong> Paley graphs need <i>q</i> exponential in <i>n</i>.
+          How small can an explicit <i>n</i>-e.c. graph be?</li>
+        <li><strong>Growing networks.</strong> Which growth processes for web-like networks converge to the Rado graph,
+          and which give genuinely different infinite limits?</li>
+      </ul>
+    </article>
+
+    <nav class="pager">
+      <a class="next" href="rumour-spreading.html"><small>Next</small>How fast does a rumour spread? →</a>
+    </nav>
+  </main>
+
+  <footer class="footer">Achyuth Harikrishna Warrier · <a href="mailto:achyuth.hw@gmail.com">achyuth.hw@gmail.com</a></footer>
+  <script src="../assets/site.js"></script>
+</body>
+</html>
